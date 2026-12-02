@@ -17,18 +17,31 @@
 <title>Bunmi Sijuwade | Product Leader, Digital Commerce &amp; AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 img{max-width:100%}
 [hidden]{display:none!important}
 /* Layout: a commerce "stack" — customer-facing AI on top, data and platforms underneath; every case is placed on that stack */
 :root{
-  --bg:#F2F2F0; --surface:#FFFFFF; --sunk:#E6E6E3; --ink:#141414; --muted:#5E5E5A; --line:#D4D4D0;
-  --accent:#8A1C2E; --accent-soft:#F4E3E5; --ai:#8A1C2E; --ai-soft:#F4E3E5; --good:#2F7A3E;
-  --display:"Young Serif",Georgia,"Times New Roman",serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Design tokens: type-driven layout, Oatly palette. Palette first, then semantic roles. */
+  --oat-cream:#FFFEF6; --oat-ink:#000000; --oat-pink:#F8C8D8; --oat-blue:#98C5D3;
+  --font-brand:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-text:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:4px; --stroke:1.5px; --rule:3px;
+  --bg:var(--oat-cream);           /* background */
+  --ink:var(--oat-ink);            /* text, 20.9:1 on bg */
+  --muted:#4A4A46;                 /* secondary text: 8.8 on cream, 6.0 on pink, 4.8 on blue */
+  --primary:var(--oat-ink); --on-primary:var(--oat-cream);
+  --accent:var(--oat-pink);        /* main accent, fill only. Ink on pink 14.2:1 */
+  --accent-2:var(--oat-blue);      /* second accent, fill only. Ink on blue 11.3:1 */
+  --accent-strong:var(--oat-ink);  /* where an accent must be text, an outline or a marker */
+  --muted-dark:#B3ADA9;            /* muted text on black bands, 8.9:1 */
+  --surface:var(--oat-cream); --card:var(--oat-cream); --sunk:#F1EFE4; --line:#CFCDC2;
+  --accent-soft:var(--oat-pink); --ai:var(--oat-ink); --ai-soft:var(--oat-pink); --good:var(--oat-ink);
+  --display:var(--font-brand);
+  --body:var(--font-text);
   color-scheme:light;
-  --mono:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:var(--font-text);
   --code:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 /* Light only: the dark bands mean "built by me", so the page keeps one look on every device. */
@@ -37,7 +50,7 @@ img{max-width:100%}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.12}
 h1{font-size:clamp(2.3rem,5.2vw,4rem);letter-spacing:-.01em}
@@ -64,10 +77,10 @@ header.top nav.links{margin-left:auto}
 .hero{padding-block:64px 40px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero-grid>*{min-width:0}
-.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 em{font-style:normal;color:var(--accent-strong)}
 .lede{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:var(--r);font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink)}
 .btn.primary{background:var(--ink);color:var(--bg)}
 .btn:hover{transform:translateY(-1px)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:.88rem;color:var(--muted)}
@@ -78,7 +91,7 @@ header.top nav.links{margin-left:auto}
 .layer{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
 .layer .label{font-size:.64rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.8rem;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-decoration:none;white-space:nowrap}
+.chip{font-size:.8rem;padding:6px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);text-decoration:none;white-space:nowrap}
 a.chip:hover{border-color:var(--ink)}
 .chip.ai{background:var(--ai-soft);border-color:transparent;color:var(--ai);font-weight:600}
 .chip.data{background:var(--ink);border-color:transparent;color:var(--bg);font-weight:600}
@@ -88,20 +101,21 @@ a.chip:hover{border-color:var(--ink)}
 @media (max-width:460px){.layer{grid-template-columns:1fr;gap:6px}.flow{margin-left:12px}}
 
 /* proof */
-.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-block:24px 0}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-block:24px 0}
 .proof div{padding:22px 18px;border-right:1px solid var(--line)}
 .proof div:last-child{border-right:0}
 .proof b{display:block;font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
 .proof span{display:block;font-size:.88rem;margin-top:8px}
-.proof small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
-@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div:nth-child(2){border-right:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.proof small{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+@media (max-width:760px){.proof{grid-template-columns:1fr}.proof div{border-right:0;border-bottom:1px solid var(--line)}.proof div:last-child{border-bottom:0}}
 
 /* timeline */
 .path{margin-top:36px}
+.path-h{font-size:1.5rem;margin-bottom:18px}
 .path ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:2px solid var(--ink)}
 .path li{padding:14px 14px 0 0;position:relative;min-width:0}
 .path li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
-.path li.now::before{background:var(--accent);border-color:var(--accent)}
+.path li.now::before{background:var(--accent-strong);border-color:var(--accent-strong)}
 .path .yr{font-family:var(--mono);font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .path b{display:block;font-size:.92rem;margin-top:4px}
 .path span.role{display:block;font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.4}
@@ -119,7 +133,7 @@ section.block{padding-block:72px 24px}
 .case>*{min-width:0}
 .case:nth-of-type(even) .demo-col{order:-1}
 .case-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
-.lane{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.lane{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:var(--r);background:var(--accent-soft);color:var(--accent-strong)}
 .case h3{margin-bottom:14px}
 .case .result{display:flex;flex-wrap:wrap;gap:18px;margin:4px 0 18px}
 .case .result div b{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1;display:block;font-variant-numeric:tabular-nums}
@@ -129,7 +143,7 @@ dl.pdt div{display:grid;grid-template-columns:90px 1fr;gap:12px}
 dl.pdt dt{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-top:4px}
 dl.pdt dd{margin:0;font-size:.97rem}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tags span{font-family:var(--mono);font-size:.7rem;padding:4px 8px;border-radius:6px;background:var(--sunk);color:var(--muted)}
+.tags span{font-family:var(--mono);font-size:.7rem;padding:4px 8px;border-radius:var(--r);background:var(--sunk);color:var(--muted)}
 @media (max-width:900px){.case{grid-template-columns:1fr;gap:24px}.case:nth-of-type(even) .demo-col{order:0}}
 @media (max-width:460px){dl.pdt div{grid-template-columns:1fr;gap:2px}}
 
@@ -152,7 +166,7 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .mini-grid i{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,var(--surface),var(--line));display:block}
 .zero{display:grid;place-items:center;aspect-ratio:3/1.6;border:1px dashed var(--line);border-radius:6px;margin-top:8px;font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:center;padding:6px}
 .rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.rules span{font-family:var(--mono);font-size:.7rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+.rules span{font-family:var(--mono);font-size:.7rem;padding:4px 8px;border-radius:var(--r);border:1px solid var(--line)}
 
 /* skin demo */
 .skin{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start}
@@ -230,7 +244,7 @@ dl.pdt dd{margin:0;font-size:.97rem}
 @media (max-width:860px){.lab-grid{grid-template-columns:1fr}}
 
 /* builds */
-.lab{--lab-accent:#E38C99;--lab-text:color-mix(in srgb,var(--bg) 82%,var(--ink));--lab-dim:color-mix(in srgb,var(--bg) 58%,var(--ink));--lab-line:color-mix(in srgb,var(--bg) 16%,var(--ink))}
+.lab{--lab-accent:var(--oat-pink);--lab-text:color-mix(in srgb,var(--bg) 82%,var(--ink));--lab-dim:color-mix(in srgb,var(--bg) 58%,var(--ink));--lab-line:color-mix(in srgb,var(--bg) 16%,var(--ink))}
 .method{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-block:1px solid var(--lab-line,var(--line));padding-block:18px;margin-bottom:8px}
 .method div{display:grid;gap:4px}
 .method b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--lab-accent)}
@@ -246,11 +260,11 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--lab-line);background:#F7F6F3}
 .hero-shot img{box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .shot figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lab-dim)}
-.shot figcaption i{font-style:normal;border:1px solid currentColor;border-radius:999px;padding:0 5px;margin-left:4px}
+.shot figcaption i{font-style:normal;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px}
 .build-copy{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .build-copy h3{font-size:clamp(2rem,3.6vw,2.8rem);line-height:1}
 .status{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lab-dim)}
-.status.live{color:var(--lab-accent)}
+.status.live{align-self:flex-start;display:inline-block;background:var(--surface);color:var(--accent-strong);font-weight:600;padding:6px 12px;border-radius:var(--r)}
 .pitch{font-size:1.2rem;line-height:1.4;color:var(--bg)}
 .flow-steps{list-style:none;margin:0;padding:0;display:grid;gap:0;width:100%;counter-reset:st;border-left:1px solid var(--lab-line)}
 .flow-steps li{counter-increment:st;display:grid;gap:2px;padding:0 0 14px 22px;position:relative}
@@ -260,15 +274,15 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .flow-steps span{font-size:.9rem;color:var(--lab-dim)}
 .extra{font-size:.93rem;color:var(--lab-text)}
 .extra b{color:var(--bg);font-weight:600}
-.decision{font-size:.93rem;color:var(--lab-text);border-left:2px solid var(--lab-accent);padding-left:14px}
+.decision{font-size:.93rem;color:var(--lab-text);border-top:1px solid var(--lab-line);padding-top:12px}
 .decision span{display:block;font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lab-accent);margin-bottom:2px}
 .lab .tags{margin-top:0}
 .lab .tags span{background:color-mix(in srgb,var(--bg) 12%,var(--ink));color:var(--lab-text)}
 .lab .btn{border-color:var(--bg);color:var(--bg)}
 .lab .btn:hover{background:var(--bg);color:var(--ink)}
 .lab .screen{background:var(--surface);color:var(--ink);border-radius:12px;padding:16px}
-.modes{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--sunk)}
-.modes span{font-size:.75rem;padding:5px 12px;border-radius:999px;color:var(--muted)}
+.modes{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r);background:var(--sunk)}
+.modes span{font-size:.75rem;padding:5px 12px;border-radius:6px;color:var(--muted)}
 .modes .on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 @media (max-width:900px){.build,.build.small{grid-template-columns:1fr;gap:28px;padding-block:40px}.build.flip .build-media{order:0}}
 @media (max-width:760px){.method{grid-template-columns:1fr}}
@@ -282,14 +296,14 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .band-light+.band-light{border-top:1px solid var(--line)}
 .work-intro{padding-bottom:40px}
 .work-intro .method{border-color:var(--line)}
-.work-intro .method b{color:var(--accent)}
+.work-intro .method b{color:var(--accent-strong)}
 .work-intro .method span{color:var(--muted)}
 
 /* coach mock */
 .coach-screen{display:grid;gap:12px}
 .coach-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .next-step{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:.82rem;font-weight:600}
-.next-step .label{color:var(--accent)}
+.next-step .label{color:var(--accent-strong)}
 .evals{width:100%}
 .evals ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 .evals li{font-size:.92rem;color:var(--lab-text);padding-left:20px;position:relative}
@@ -297,7 +311,7 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .evals .label{color:var(--lab-dim)}
 
 /* brand marks */
-.demo-col{display:grid;gap:14px;align-self:start;min-width:0}
+.demo-col{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-self:start;min-width:0}
 .brand-mark{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .brand-mark span{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1}
 .brand-mark small{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -309,7 +323,8 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .found article:nth-child(odd){border-right:1px solid var(--line)}
 .found article:nth-child(even){padding-left:28px}
 .found .big{font-family:var(--display);font-size:1.6rem;line-height:1.1}
-.found .big small{font-family:var(--body);font-size:.85rem;color:var(--muted);display:block;margin-top:4px}
+.found .big small{font-family:var(--body);font-size:.85rem;color:var(--muted);display:block;margin-top:6px}
+.found .big small b{color:var(--ink);font-weight:600}
 .found p{color:var(--muted);font-size:.95rem}
 @media (max-width:760px){.found{grid-template-columns:1fr}.found article,.found article:nth-child(even){padding:24px 0;border-right:0}}
 
@@ -318,7 +333,7 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .tk>div{min-width:0}
 .tk h4{margin:0 0 10px;font-size:.95rem}
 .tk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tk li{font-size:.82rem;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.tk li{font-size:.82rem;padding:5px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface)}
 @media (max-width:760px){.tk{grid-template-columns:1fr}}
 
 /* contact */
@@ -328,7 +343,7 @@ dl.pdt dd{margin:0;font-size:.97rem}
 .clist{display:grid;gap:0;border-top:1px solid var(--line)}
 .clist>*{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;flex-wrap:wrap}
 .clist .label{min-width:80px}
-.copy{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+.copy{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:4px 10px;cursor:pointer}
 .copy:hover{border-color:var(--ink)}
 .addr{user-select:all;word-break:break-all}
 @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
@@ -337,38 +352,127 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <style>
 .ns-head{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
-.ns-title{font-family:var(--display);font-size:56px;line-height:1;margin:10px 0 12px;color:#fff;font-weight:400}
+.ns-title{font-family:var(--display);font-size:56px;line-height:1;margin:10px 0 12px;color:var(--bg);font-weight:400}
 .ns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.ns-card{background:#fff;color:#141414;border-radius:14px;overflow:hidden;border-top:8px solid var(--c);display:flex;flex-direction:column}
-.ns-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid #e3e3df}
+.ns-card{background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.ns-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:var(--stroke) solid var(--ink)}
 .ns-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.ns-eyebrow{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5e5e5a}
-.ns-card h4{font-family:var(--display);font-weight:400;font-size:26px;margin:6px 0 6px}
-.ns-card p{margin:0 0 10px;color:#3a3a37}
-.ns-card ul{margin:0 0 12px;padding-left:18px;color:#3a3a37;font-size:14.5px}
+.ns-eyebrow{align-self:flex-start;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:var(--r);background:var(--oat-blue);color:var(--ink);margin:0 0 10px}
+.ns-card h4{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 8px}
+.ns-card p{margin:0 0 10px;color:var(--muted)}
+.ns-card ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:14.5px}
 .ns-card li{margin:3px 0}
-.ns-call{font-size:14px;border-left:3px solid var(--c);padding-left:10px;margin-top:auto!important}
-.ns-call b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#5e5e5a}
-.ns-link{margin-top:14px;align-self:flex-start;border:1.5px solid #141414;border-radius:999px;padding:8px 16px;color:#141414;text-decoration:none;font-weight:600;font-size:14px}
+.ns-call{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto!important}
+.ns-call b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.ns-link{margin-top:14px;align-self:flex-start;border:var(--stroke) solid var(--ink);border-radius:var(--r);padding:8px 16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 </style>
 <style>
-.live{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.live-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.live-count{font-family:var(--display);font-size:28px;line-height:1;color:var(--accent)}
-.live-row{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;color:inherit;border-left:4px solid var(--c);margin-top:8px;background:var(--bg)}
-.live-row:hover{background:var(--sunk)}
+.live-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:40px}
+.live-h{font-size:1.5rem}
+.live-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.live-grid .live-row{margin-top:0}
+@media (min-width:901px){.live-grid .live-row{grid-template-columns:1fr auto;align-items:start}.live-grid .live-row img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/10}}
+@media (max-width:900px){.live-grid{grid-template-columns:1fr;gap:8px}}
+.live-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.live-count{font-family:var(--display);font-size:28px;line-height:1;color:var(--accent-strong)}
+.live-row{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;color:inherit;border:1px solid var(--line);margin-top:8px;background:var(--card)}
+.live-row:hover{background:var(--surface);border-color:var(--ink)}
 .live-row img{width:96px;height:60px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line)}
 .live-row b{display:block;font-weight:700}
 .live-row i{display:block;font-style:normal;color:var(--muted);font-size:14px;line-height:1.35}
 .live-row em{font-style:normal;color:var(--muted)}
 </style>
 <style>
-.otw{color:var(--good)}
-.stack-row{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;margin-bottom:40px}
-.stack-h{font-family:var(--display);font-weight:400;font-size:2.2rem;line-height:1.1;margin:10px 0 12px}
-.stack-intro p:last-child{color:var(--muted)}
-@media (max-width:900px){.stack-row,.ns-head{grid-template-columns:1fr;gap:20px}.ns-grid{grid-template-columns:1fr}.stack-row{margin-top:40px}}
+.otw{color:var(--good);font-weight:600}
+.lab :focus-visible{outline-color:var(--bg)}
+.lab .ns-card :focus-visible{outline-color:var(--accent-strong)}
+.ns-link{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:640px){.chip{display:inline-flex;align-items:center;min-height:44px}.brand{display:inline-flex;align-items:center;min-height:44px}}
+.stack-h{font-size:1.75rem;line-height:1.1;margin:0}
+.stack-sub{color:var(--muted);font-size:.92rem;margin:0 0 8px}
+@media (max-width:900px){.ns-head{grid-template-columns:1fr;gap:20px}.ns-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.live-row{grid-template-columns:72px 1fr auto}.live-row img{width:72px;height:46px}.ns-title{font-size:44px}}
+</style>
+<style>
+/* ---- Type-driven theme + Oatly colours: the type does the work. One family, big weight contrast, tight tracking, rules instead of boxes ---- */
+body{font-family:var(--body)}
+h1,h2,h3,.brand,.stack-h,.live-h,.ns-title,.ns-card h4,.brand-mark span,.found .big,.proof b,.case .result div b,.live-count,.tk h4{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98}
+h1{font-size:clamp(2.6rem,5.4vw,4.9rem);line-height:.95;letter-spacing:-.045em}
+.hero h1 em{font-weight:300;color:var(--muted);letter-spacing:-.04em}
+h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.lede{color:var(--muted)}
+.label{font-weight:600;color:var(--muted);letter-spacing:.08em}
+header.top{border-bottom:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.brand{font-size:1.2rem}
+nav.links a{color:var(--muted);font-weight:500}
+nav.links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.btn{border:var(--stroke) solid var(--ink);font-weight:700}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn:not(.primary):hover{background:var(--accent)}
+.btn.primary:hover{background:var(--accent-2);color:var(--ink)}
+.otw{font-weight:700;color:var(--ink)}
+/* stack: a typeset table, not a card */
+.stack{background:transparent;border:0;border-top:var(--rule) solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:18px 0}
+.stack-h{font-size:2rem}
+.stack-sub{color:var(--muted)}
+.layer{border-top:1px solid var(--line);padding-top:10px}
+.flow{display:none}
+.chip{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.chip.ai{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+.chip.data{background:var(--ink);color:var(--on-primary)}
+.stack-foot{border-top:0;color:var(--muted)}
+/* live list: rules + type */
+.live-panel{background:transparent;border:0;border-top:var(--rule) solid var(--ink);border-radius:0;padding:18px 0 0}
+.live-h{font-size:2rem}
+.live-count{font-size:2rem;color:var(--ink)}
+.live-row{border:1px solid var(--line);background:var(--bg);border-radius:var(--r)}
+.live-row:hover{border-color:var(--ink);background:var(--bg)}
+.live-row img{border-color:var(--line);border-radius:2px}
+.live-row b{font-size:1.05rem;letter-spacing:-.01em}
+.proof{border-top:var(--rule) solid var(--ink);border-bottom:1px solid var(--ink)}
+.proof div{border-right-color:var(--line)}
+.proof b{font-size:3.2rem}
+.path-h{font-size:2rem}
+.path ol{border-top:1px solid var(--ink)}
+.lane{background:var(--accent);color:var(--ink);font-weight:700}
+.demo{border:1px solid var(--ink);border-radius:var(--r)}
+.tags span{background:var(--sunk);color:var(--ink)}
+.status.live{background:var(--bg);color:var(--ink);font-weight:700}
+.lab .label,.lab .sec-head p{color:var(--muted-dark)}
+.ns-card{border:0;border-radius:var(--r)}
+.ns-card img{border-bottom:1px solid var(--line)}
+.ns-link{border:var(--stroke) solid var(--ink)}
+.tk li{border-color:var(--ink);background:transparent}
+.tk h4{font-size:1.3rem}
+.sec-head{border-top:var(--rule) solid var(--ink);padding-top:22px}
+.lab .sec-head{border-top-color:var(--bg)}
+.contact{border-top:var(--rule) solid var(--ink)}
+.contact h2{font-size:clamp(2.4rem,5vw,4.4rem)}
+.clist>*{border-bottom-color:var(--line)}
+footer{border-top:1px solid var(--ink);color:var(--muted)}
+.method b{color:var(--ink);font-weight:700}
+.lab .method b{color:var(--lab-accent)}
+@media (max-width:760px){.proof b{font-size:2.3rem}.proof div{padding:18px 12px}}
+.found{border-top:var(--rule) solid var(--ink)}
+.found article{border-color:var(--line)!important}
+.found .big small,.case .result div span{font-family:var(--body);font-weight:400;letter-spacing:0;line-height:1.4}
+/* Oatly colour on the type-driven layout */
+.hero h1 em{color:var(--ink);background:var(--accent);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.otw{background:var(--accent);padding:2px 10px;border-radius:var(--r)}
+.chip.data{background:var(--ink);border-color:var(--ink)}
+.live-row:hover{background:var(--accent);border-color:var(--ink)}
+.lane{background:var(--accent-2)}
+.tags span{background:var(--sunk)}
+.status.live{background:var(--accent);color:var(--ink)}
+.btn:not(.primary):hover{background:var(--accent)}
+.contact{background:var(--accent)}
+.contact .lede,.contact .clist .label{color:var(--ink)}
+.clist>*{border-bottom-color:var(--ink)}
+.clist{border-top-color:var(--ink)}
+.band-light:nth-of-type(4n){background:var(--accent-2)}
+.band-light:nth-of-type(4n) .tags span{background:var(--bg)}
+.band-light:nth-of-type(4n) .lane{background:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -391,66 +495,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="label">Product leader · Applied AI · <span class="otw">● Open to work</span></p>
-        <h1 style="margin-top:14px">I build AI products people love to use, <em>and the data infrastructure that powers them.</em></h1>
+        <h1>I build AI products people love to use, <em>and the data infrastructure that powers them.</em></h1>
         <p class="lede">13+ years of technical product leadership at Alexander Wang, Kiehl's, Estée Lauder and Ezra Coaching. I've shipped AI into production commerce: computer vision, semantic search, unified customer profiles and personalization. Now I design, build and ship AI products myself. Five are live.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See the work ↓</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
-        <div class="meta"><span>Brooklyn, NY</span><span>MPS, NYU Tisch ITP</span><span>Certified Scrum Master</span></div>
+        <div class="meta"><span class="otw">● Open to work</span><span>Brooklyn, NY</span><span>MPS, NYU Tisch ITP</span><span>Certified Scrum Master</span></div>
       </div>
 
-      <div class="live" aria-label="Live AI products I built">
-        <div class="live-head"><span class="label">Live now · built by me</span><span class="live-count">5</span></div>
-        <a class="live-row" target="_blank" rel="noopener" href="https://nodsay-next-stop-nyc.lovable.app" style="--c:#C2410C"><img src="images/nodsay-nextstop.jpg" alt=""><span><b>NodSay Next Stop</b><i>Free and NYC-paid job training, in one place</i></span><em>↗</em></a>
-        <a class="live-row" target="_blank" rel="noopener" href="https://shift.nodsaycoach.com" style="--c:#F2B705"><img src="images/nodsay-shift.jpg" alt=""><span><b>NodSay Shift</b><i>Free AI job coach for frontline workers</i></span><em>↗</em></a>
-        <a class="live-row" target="_blank" rel="noopener" href="https://nodsaycoach.com" style="--c:#5B4BD6"><img src="images/nodsay-coach.jpg" alt=""><span><b>NodSay Coach</b><i>Workplace and wellness coaching, checked against experts</i></span><em>↗</em></a>
-        <a class="live-row" target="_blank" rel="noopener" href="https://matchmystyle.lovable.app" style="--c:#8A1C2E"><img src="images/mms-home.jpg" alt=""><span><b>MatchMyStyle</b><i>See a look online, shop it in your size</i></span><em>↗</em></a>
-        <a class="live-row" target="_blank" rel="noopener" href="https://memorycube.lovable.app" style="--c:#2F7A3E"><img src="images/memorycube-home.jpg" alt=""><span><b>MemoryCube</b><i>Places and photos become a 3D story</i></span><em>↗</em></a>
+      <div class="stack" aria-label="Where each project sits in the commerce stack">
+        <h2 class="stack-h">AI on top, data underneath.</h2>
+        <p class="stack-sub">Each project is placed on one stack, from the AI people use down to the commerce systems under it.</p>
+        <div class="layer"><span class="label">Applied AI</span>
+          <div class="chips">
+            <a class="chip ai" href="#mms">MatchMyStyle</a>
+            <a class="chip ai" href="#search">AI search</a>
+            <a class="chip ai" href="#skin">Skin reader</a>
+            <a class="chip ai" href="#chat">Service chat</a>
+            <a class="chip ai" href="#memorycube">MemoryCube</a>
+            <a class="chip ai" href="#nodsay">NodSay Next Stop</a>
+            <a class="chip ai" href="#nodsay">NodSay Shift</a>
+            <a class="chip ai" href="#nodsay">NodSay Coach</a>
+          </div></div>
+        <div class="flow"></div>
+        <div class="layer"><span class="label">Decisioning</span>
+          <div class="chips"><a class="chip" href="#cdp">Dynamic Yield personalization</a><a class="chip" href="#cdp">Attentive SMS</a></div></div>
+        <div class="flow"></div>
+        <div class="layer"><span class="label">Customer data</span>
+          <div class="chips"><a class="chip data" href="#cdp">ActionIQ CDP</a><a class="chip data" href="#cdp">VIP loyalty</a><a class="chip" href="#skin">Salsify PIM · DAM</a></div></div>
+        <div class="flow"></div>
+        <div class="layer"><span class="label">Commerce core</span>
+          <div class="chips"><span class="chip">SFCC</span><span class="chip">Teamwork POS/OMS</span><span class="chip">ESW</span><span class="chip">Okta</span></div></div>
+        <p class="stack-foot">AI features are only as good as the profile and catalog under them. I've owned work at every layer.</p>
       </div>
     </div>
 
     <div class="wrap">
-      <div class="stack-row">
-        <div class="stack-intro">
-          <p class="label">How the work fits together</p>
-          <h2 class="stack-h">AI on top, data underneath.</h2>
-          <p>Each project is placed on one stack, from the AI people use down to the commerce systems under it.</p>
-        </div>
-        <div class="stack" aria-label="Where each project sits in the commerce stack">
-          <div class="stack-head"><span class="label">The stack I've shipped into</span></div>
-          <div class="layer"><span class="label">Applied AI</span>
-            <div class="chips">
-              <a class="chip ai" href="#mms">MatchMyStyle</a>
-              <a class="chip ai" href="#search">AI search</a>
-              <a class="chip ai" href="#skin">Skin reader</a>
-              <a class="chip ai" href="#chat">Service chat</a>
-              <a class="chip ai" href="#memorycube">MemoryCube</a>
-              <a class="chip ai" href="#nodsay">NodSay Next Stop</a>
-              <a class="chip ai" href="#nodsay">NodSay Shift</a>
-              <a class="chip ai" href="#nodsay">NodSay Coach</a>
-            </div></div>
-          <div class="flow"></div>
-          <div class="layer"><span class="label">Decisioning</span>
-            <div class="chips"><a class="chip" href="#cdp">Dynamic Yield personalization</a><a class="chip" href="#cdp">Attentive SMS</a></div></div>
-          <div class="flow"></div>
-          <div class="layer"><span class="label">Customer data</span>
-            <div class="chips"><a class="chip data" href="#cdp">ActionIQ CDP</a><a class="chip data" href="#cdp">VIP loyalty</a><a class="chip" href="#skin">Salsify PIM · DAM</a></div></div>
-          <div class="flow"></div>
-          <div class="layer"><span class="label">Commerce core</span>
-            <div class="chips"><span class="chip">SFCC</span><span class="chip">Teamwork POS/OMS</span><span class="chip">ESW</span><span class="chip">Okta</span></div></div>
-          <p class="stack-foot">AI features are only as good as the profile and catalog under them. I've owned work at every layer.</p>
+      <div class="live-panel" aria-label="Live AI products I built">
+        <div class="live-head"><h2 class="live-h">Live now, built by me</h2><span class="live-count" aria-label="5 products">5</span></div>
+        <div class="live-grid">
+          <a class="live-row" target="_blank" rel="noopener" href="https://nodsay-next-stop-nyc.lovable.app"><img src="images/nodsay-nextstop.jpg" alt=""><span><b>NodSay Next Stop</b><i>Free and NYC-paid job training, in one place</i></span><em>↗</em></a>
+          <a class="live-row" target="_blank" rel="noopener" href="https://shift.nodsaycoach.com"><img src="images/nodsay-shift.jpg" alt=""><span><b>NodSay Shift</b><i>Free AI job coach for frontline workers</i></span><em>↗</em></a>
+          <a class="live-row" target="_blank" rel="noopener" href="https://nodsaycoach.com"><img src="images/nodsay-coach.jpg" alt=""><span><b>NodSay Coach</b><i>Workplace and wellness coaching, checked against experts</i></span><em>↗</em></a>
+          <a class="live-row" target="_blank" rel="noopener" href="https://matchmystyle.lovable.app"><img src="images/mms-home.jpg" alt=""><span><b>MatchMyStyle</b><i>See a look online, shop it in your size</i></span><em>↗</em></a>
+          <a class="live-row" target="_blank" rel="noopener" href="https://memorycube.lovable.app"><img src="images/memorycube-home.jpg" alt=""><span><b>MemoryCube</b><i>Places and photos become a 3D story</i></span><em>↗</em></a>
         </div>
       </div>
       <div class="proof">
         <div><b>−42%</b><span>zero-result searches</span><small>Alexander Wang</small></div>
         <div><b>+32%</b><span>CVR on AI skin journey</span><small>Kiehl's U.S.</small></div>
-        <div><b>$2.4M</b><span>VIP loyalty revenue</span><small>Alexander Wang</small></div>
         <div><b>$5.1M</b><span>48-hour Vault sale</span><small>Alexander Wang</small></div>
       </div>
       <div class="path" aria-label="Career path">
-        <p class="label">The path</p>
+        <h3 class="path-h">From NYU ITP to building AI products</h3>
         <ol>
           <li><span class="yr">2011</span><b>NYU Tisch ITP</b><span class="role">MPS · thesis: MemoryCube</span></li>
           <li><span class="yr">2012–2017</span><b>Estée Lauder Companies</b><span class="role">Global Digital eCommerce PM · release management, 260+ sites</span></li>
@@ -466,7 +564,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="block work-intro" id="work">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">01 · Selected work</p><h2 style="margin-top:10px">AI I build myself, and AI I've shipped at scale.</h2></div>
+        <div><h2>AI I build myself, and AI I've shipped at scale.</h2></div>
         <p>Dark bands are products I designed and built. Light bands are customer-facing AI I led at luxury and beauty brands.</p>
       </div>
       <div class="method">
@@ -507,7 +605,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <article class="case" id="search">
         <div>
-          <div class="case-top"><span class="lane">Product lead</span><span class="label">Alexander Wang · Global DTC</span></div>
+          <div class="case-top"><span class="lane">Product lead</span></div>
           <h3>AI search that knows what luxury shoppers mean</h3>
           <div class="result"><div><b>−42%</b><span>zero-result searches</span></div><div><b>+28%</b><span>search conversion</span></div></div>
           <dl class="pdt">
@@ -536,40 +634,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="ns-head">
         <div>
-          <span class="status">● Live · built by me · Solo AI lab</span>
+          <span class="status live">● Live · built by me · Solo AI lab</span>
           <h3 class="ns-title">NodSay</h3>
           <p class="pitch">Three AI apps that help people take their next step at work. Coaching, job practice, and a guide to free training in NYC.</p>
         </div>
         <p class="decision"><span>Product call</span>Same family, different jobs. Each app shares one design system and its own accent, so they read as one lab, not three side projects.</p>
       </div>
       <div class="ns-grid">
-        <article class="ns-card" style="--c:#C2410C">
+        <article class="ns-card">
           <img src="images/nodsay-nextstop.jpg" alt="NodSay Next Stop homepage">
           <div class="ns-body">
-            <span class="ns-eyebrow">Live · Built for SheBuilds</span>
             <h4>NodSay Next Stop</h4>
+            <span class="ns-eyebrow">Live · Built for SheBuilds</span>
             <p>Find free and NYC-paid job training in one place.</p>
             <ul><li>54 free programs, hand-checked</li><li>City voucher courses, live from NYC Open Data, on a map</li><li>Ask in your own words</li></ul>
             <p class="ns-call"><b>Product call</b>The AI only picks topics and program IDs. Every name and link on screen comes from checked data, so it can't invent a program.</p>
             <a class="ns-link" href="https://nodsay-next-stop-nyc.lovable.app">Try Next Stop ↗</a>
           </div>
         </article>
-        <article class="ns-card" style="--c:#F2B705">
+        <article class="ns-card">
           <img src="images/nodsay-shift.jpg" alt="NodSay Shift homepage">
           <div class="ns-body">
-            <span class="ns-eyebrow">Live · Beta</span>
             <h4>NodSay Shift</h4>
+            <span class="ns-eyebrow">Live · Beta</span>
             <p>A free AI job coach for NYC retail, restaurant, hotel and warehouse workers.</p>
             <ul><li>Practice real tasks from the job you want next</li><li>Feedback: what was strong, one thing to tighten, a stronger version</li><li>Work samples saved to a portfolio</li></ul>
             <p class="ns-call"><b>Product call</b>Practice uses a made-up store. Never free work for a real company.</p>
             <a class="ns-link" href="https://shift.nodsaycoach.com">Try Shift ↗</a>
           </div>
         </article>
-        <article class="ns-card" style="--c:#5B4BD6">
+        <article class="ns-card">
           <img src="images/nodsay-coach.jpg" alt="NodSay Coach homepage">
           <div class="ns-body">
-            <span class="ns-eyebrow">Live · Grew out of Practice Coach</span>
             <h4>NodSay Coach</h4>
+            <span class="ns-eyebrow">Live · Grew out of Practice Coach</span>
             <p>AI coaching for workplace and wellness, one change at a time.</p>
             <ul><li>A separate AI grader agrees with expert ratings on 133 coaching sessions (kappa 0.63 to 0.69)</li><li>A safety check reads every message</li><li>24 simulated people test every change</li></ul>
             <p class="ns-call"><b>Product call</b>Every session ends with one small change, not a plan.</p>
@@ -583,7 +681,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <article class="case" id="skin">
         <div>
-          <div class="case-top"><span class="lane">U.S. delivery lead</span><span class="label">Kiehl's · L'Oréal Luxe</span></div>
+          <div class="case-top"><span class="lane">U.S. delivery lead</span></div>
           <h3>Instant Skin Reader: AI diagnostics that end in a routine</h3>
           <div class="result"><div><b>+32%</b><span>conversion</span></div><div><b>$1.2M</b><span>revenue</span></div><div><b>40+</b><span>markets in the SFCC program</span></div></div>
           <dl class="pdt">
@@ -644,9 +742,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <article class="case" id="cdp">
         <div>
-          <div class="case-top"><span class="lane">Product lead</span><span class="label">Alexander Wang · Omnichannel</span></div>
+          <div class="case-top"><span class="lane">Product lead</span></div>
           <h3>One customer profile, used everywhere: CDP, loyalty and personalization</h3>
-          <div class="result"><div><b>$2.4M</b><span>VIP loyalty revenue</span></div><div><b>10,000+</b><span>loyalty members</span></div><div><b>4</b><span>core platforms joined</span></div></div>
+          <div class="result"><div><b>10,000+</b><span>loyalty members</span></div><div><b>4</b><span>core platforms joined</span></div></div>
           <dl class="pdt">
             <div><dt>Problem</dt><dd>Online, in-store and loyalty data lived in separate systems. A client spending in SoHo looked like a stranger online.</dd></div>
             <div><dt>What I did</dt><dd>Defined the identity and integration requirements across SFCC, Teamwork POS/OMS, ActionIQ, Okta and a Cuseum digital wallet with QR check-in, up to a top tier for the highest-value clients and stylists.</dd></div>
@@ -687,12 +785,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="block" id="ai">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">02 · More shipped work</p><h2 style="margin-top:10px">Customer care at Alexander Wang.</h2></div>
+        <div><h2>Customer care at Alexander Wang.</h2></div>
         <p>Pairing automation with the operating model around it: what it answers on its own, and where a human takes over.</p>
       </div>
       <article class="case" id="chat">
         <div>
-          <div class="case-top"><span class="lane">Platform owner</span><span class="label">Alexander Wang · Customer care</span></div>
+          <div class="case-top"><span class="lane">Platform owner</span></div>
           <h3>Service chat that hands off with the full story</h3>
           <dl class="pdt" style="margin-top:6px">
             <div><dt>Problem</dt><dd>High-value clients asking about orders, returns or a VIP appointment shouldn't repeat themselves, and agents shouldn't hunt across systems.</dd></div>
@@ -730,28 +828,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="block" id="foundations">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">03 · Platforms & operations</p><h2 style="margin-top:10px">The commerce foundations under it.</h2></div>
+        <div><h2>The commerce foundations under it.</h2></div>
         <p>Shared capabilities, governance and peak-load launches. The unglamorous work that lets AI features ship safely.</p>
       </div>
       <div class="found">
         <article>
-          <p class="label">Alexander Wang</p>
-          <div class="big">$5.1M · +115% YoY<small>48-hour Vault sale, implemented 20% faster</small></div>
+                    <div class="big">$5.1M · +115% YoY<small><b>Alexander Wang</b> · 48-hour Vault sale, implemented 20% faster</small></div>
           <p>Coordinated merchandising, pricing, inventory, engineering, ops, care and analytics. Held inventory accuracy and checkout stability under peak load.</p>
         </article>
         <article>
-          <p class="label">Estée Lauder Companies Online</p>
-          <div class="big">260+ sites · 30+ brands<small>2,100+ tickets a year under one release process</small></div>
+                    <div class="big">260+ sites · 30+ brands<small><b>Estée Lauder Companies Online</b> · 2,100+ tickets a year under one release process</small></div>
           <p>Prototyped and delivered a new promotions application that moved setup from engineers to merchandisers, then trained brand teams globally.</p>
         </article>
         <article>
-          <p class="label">Ezra Coaching · B2B SaaS</p>
-          <div class="big">−35%<small>time to first coaching session</small></div>
+                    <div class="big">−35%<small><b>Ezra Coaching · B2B SaaS</b> · time to first coaching session</small></div>
           <p>First product manager across client, coach and admin apps. Anchored the roadmap on one measure and built a shared design system across all three.</p>
         </article>
         <article>
-          <p class="label">Alexander Wang · Cross-border</p>
-          <div class="big">ESW international checkout<small>duty and tax data contracts with SFCC</small></div>
+                    <div class="big">ESW international checkout<small><b>Alexander Wang · Cross-border</b> · duty and tax data contracts with SFCC</small></div>
           <p>Owned the duty and tax data contract between ESW and SFCC so international orders priced, landed and reported correctly.</p>
         </article>
       </div>
@@ -760,7 +854,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section class="block">
     <div class="wrap">
-      <div class="sec-head"><div><p class="label">04 · Toolkit</p><h2 style="margin-top:10px">What I've shipped with.</h2></div></div>
+      <div class="sec-head"><div><h2>What I've shipped with.</h2></div></div>
       <div class="tk">
         <div><h4>AI & search</h4><ul><li>XGen AI</li><li>ModiFace</li><li>Dynamic Yield</li><li>Kustomer</li><li>Google Gemini</li><li>Claude API</li><li>Prompt design</li><li>Human-in-the-loop</li></ul></div>
         <div><h4>Customer data</h4><ul><li>ActionIQ CDP</li><li>Okta</li><li>Cuseum wallet</li><li>Attentive</li><li>Salsify PIM</li><li>OpenText DAM</li></ul></div>
@@ -772,8 +866,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <p class="label">Contact</p>
-        <h2 style="margin-top:10px">Looking for senior product and AI product roles in commerce.</h2>
+        <h2>Looking for senior product and AI product roles in commerce.</h2>
         <p class="lede" style="margin-top:16px">Where strategy and hands-on building sit in the same room.</p>
       </div>
       <div class="clist">
