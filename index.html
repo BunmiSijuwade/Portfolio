@@ -469,9 +469,9 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
 .contact .lede,.contact .clist .label{color:var(--ink)}
 .clist>*{border-bottom-color:var(--ink)}
 .clist{border-top-color:var(--ink)}
-.band-light:nth-of-type(4n){background:var(--accent-2)}
-.band-light:nth-of-type(4n) .tags span{background:var(--bg)}
-.band-light:nth-of-type(4n) .lane{background:var(--accent)}
+.band-blue{background:var(--accent-2)}
+.band-blue .tags span{background:var(--bg)}
+.band-blue .lane{background:var(--accent)}
 
 
 /* AI stack rows, NodSay engine, How I build with AI */
@@ -488,6 +488,9 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
 .engine-grid i{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--ink);border-radius:var(--r);padding:3px 8px;margin-bottom:10px}
 .engine-grid b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--bg)}
 .engine-grid span{display:block;font-size:.92rem;line-height:1.5;color:var(--muted-dark);margin-top:6px}
+.build-ai{background:var(--accent)}
+.build-ai .build-head h2 em{background:var(--bg)}
+.build-ai .lede{color:var(--ink)}
 .build-head{border-top:var(--rule) solid var(--ink);padding-top:22px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px 48px;align-items:end;margin-bottom:36px}
 .build-head h2{margin:0}
 .build-head h2 em{font-style:normal;font-weight:300;background:var(--accent);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -496,14 +499,14 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
 .build-steps li{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:8px;align-content:start}
 .build-steps em{font-style:normal;font-size:3.4rem;font-weight:300;letter-spacing:-.04em;line-height:1}
 .build-steps b{font-size:1.35rem;font-weight:800;letter-spacing:-.025em;line-height:1.1}
-.build-steps span{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.build-steps span{font-size:.95rem;line-height:1.5;color:var(--ink)}
 .build-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:var(--accent-2);padding:22px;border-radius:var(--r);margin-bottom:32px}
 .build-rules p{margin:0;font-size:.92rem;line-height:1.5;padding:14px 16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--ink)}
 .build-rules small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .build-tools h3{font-size:1.4rem;margin:0 0 12px}
 .build-tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .build-tools li{font-size:.85rem;font-weight:600;padding:6px 11px;border-radius:var(--r);border:1px solid var(--ink);background:var(--bg)}
-.build-tools li.m{background:var(--accent)}
+.build-tools li.m{background:var(--accent-2)}
 @media (max-width:900px){.engine-grid,.build-steps{grid-template-columns:1fr 1fr}.build-head,.build-rules{grid-template-columns:1fr}}
 @media (max-width:560px){.engine-grid,.build-steps{grid-template-columns:1fr}}
 </style>
@@ -635,7 +638,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
       </article>
     </div>
   </section>
-  <section class="block band-light">
+  <section class="block band-light band-blue">
     <div class="wrap">
       <article class="case" id="search">
         <div>
@@ -806,7 +809,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
       </article>
     </div>
   </section>
-  <section class="block band-light">
+  <section class="block band-light band-blue">
     <div class="wrap">
       <article class="case" id="cdp">
         <div>
