@@ -473,6 +473,39 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
 .band-light:nth-of-type(4n) .tags span{background:var(--bg)}
 .band-light:nth-of-type(4n) .lane{background:var(--accent)}
 
+
+/* AI stack rows, NodSay engine, How I build with AI */
+.ns-runs{border-top:1px solid var(--ink);padding-top:12px;margin-top:12px;display:grid;gap:8px}
+.ns-runs>span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ns-runs div{display:flex;flex-wrap:wrap;gap:6px}
+.ns-runs i{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:var(--r);background:var(--sunk);border:1px solid var(--ink);line-height:1.3}
+.ns-runs i.m{background:var(--accent);border-color:var(--accent)}
+.engine{margin-top:40px;border-top:var(--rule) solid var(--bg);padding-top:24px}
+.engine-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:24px}
+.engine-head h4{margin:0;font-family:var(--display);font-size:clamp(1.6rem,3vw,2.25rem);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--bg)}
+.engine-head span{font-size:.9rem;color:var(--muted-dark)}
+.engine-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.engine-grid i{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--ink);border-radius:var(--r);padding:3px 8px;margin-bottom:10px}
+.engine-grid b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--bg)}
+.engine-grid span{display:block;font-size:.92rem;line-height:1.5;color:var(--muted-dark);margin-top:6px}
+.build-head{border-top:var(--rule) solid var(--ink);padding-top:22px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px 48px;align-items:end;margin-bottom:36px}
+.build-head h2{margin:0}
+.build-head h2 em{font-style:normal;font-weight:300;background:var(--accent);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.build-head .lede{margin:0}
+.build-steps{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.build-steps li{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:8px;align-content:start}
+.build-steps em{font-style:normal;font-size:3.4rem;font-weight:300;letter-spacing:-.04em;line-height:1}
+.build-steps b{font-size:1.35rem;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.build-steps span{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.build-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:var(--accent-2);padding:22px;border-radius:var(--r);margin-bottom:32px}
+.build-rules p{margin:0;font-size:.92rem;line-height:1.5;padding:14px 16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--ink)}
+.build-rules small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.build-tools h3{font-size:1.4rem;margin:0 0 12px}
+.build-tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.build-tools li{font-size:.85rem;font-weight:600;padding:6px 11px;border-radius:var(--r);border:1px solid var(--ink);background:var(--bg)}
+.build-tools li.m{background:var(--accent)}
+@media (max-width:900px){.engine-grid,.build-steps{grid-template-columns:1fr 1fr}.build-head,.build-rules{grid-template-columns:1fr}}
+@media (max-width:560px){.engine-grid,.build-steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -483,6 +516,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
     <nav class="links" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#nodsay">NodSay</a>
+      <a href="#build">How I build</a>
       <a href="#mms">MatchMyStyle</a>
       <a href="#foundations">Platforms</a>
       <a href="#contact">Contact</a>
@@ -555,7 +589,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
           <li><span class="yr">2018–2020</span><b>L'Oréal / Kiehl's</b><span class="role">Global Digital DTC PM · U.S. lead, AI skin diagnostics · PIM/DAM</span></li>
           <li><span class="yr">2021–2022</span><b>Ezra Coaching</b><span class="role">Lead Technical PM · first PM, 3-app B2B SaaS</span></li>
           <li><span class="yr">2022–2025</span><b>Alexander Wang</b><span class="role">Lead PM, Global DTC & Omnichannel · AI search, CDP, loyalty</span></li>
-          <li class="now"><span class="yr">Now</span><b>Building AI products</b><span class="role">NodSay: Next Stop, Shift and Coach · MatchMyStyle on Gemini · MemoryCube on Claude</span></li>
+          <li class="now"><span class="yr">Now</span><b>Building AI products</b><span class="role">NodSay: Next Stop, Shift and Coach · MatchMyStyle and MemoryCube on Gemini · NodSay Coach on Claude</span></li>
         </ol>
       </div>
     </div>
@@ -595,7 +629,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
           </ol>
           <p class="extra"><b>Concierge (beta):</b> describe what you want and it builds a full look with a running total. Swap any piece, or steer it: under $100, dressier, more relaxed.</p>
           <p class="decision"><span>Product call</span>No sign-up to try it. The first result has to land before I ask anyone for an account or measurements.</p>
-          <div class="tags"><span>Google Gemini</span><span>Multimodal vision</span><span>Conversational commerce</span><span>Lovable Cloud</span></div>
+          <div class="tags"><span>Google Gemini</span><span>Gemini image model</span><span>Multimodal vision</span><span>My own MCP server</span><span>Shopify catalog MCP</span><span>Rate limits + AI budget</span><span>Lovable Cloud</span></div>
           <a class="btn" href="https://matchmystyle.lovable.app" target="_blank" rel="noopener">Try MatchMyStyle ↗</a>
         </div>
       </article>
@@ -649,6 +683,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
             <p>Find free and NYC-paid job training in one place.</p>
             <ul><li>54 free programs, hand-checked</li><li>City voucher courses, live from NYC Open Data, on a map</li><li>Ask in your own words</li></ul>
             <p class="ns-call"><b>Product call</b>The AI only picks topics and program IDs. Every name and link on screen comes from checked data, so it can't invent a program.</p>
+            <div class="ns-runs"><span>Runs on</span><div><i class="m">Gemini 3.1 Flash Lite</i><i>Lovable AI gateway</i><i>NYC Open Data</i></div></div>
             <a class="ns-link" href="https://nodsay-next-stop-nyc.lovable.app">Try Next Stop ↗</a>
           </div>
         </article>
@@ -660,6 +695,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
             <p>A free AI job coach for NYC retail, restaurant, hotel and warehouse workers.</p>
             <ul><li>Practice real tasks from the job you want next</li><li>Feedback: what was strong, one thing to tighten, a stronger version</li><li>Work samples saved to a portfolio</li></ul>
             <p class="ns-call"><b>Product call</b>Practice uses a made-up store. Never free work for a real company.</p>
+            <div class="ns-runs"><span>Runs on</span><div><i class="m">OpenAI GPT</i><i>Lovable AI gateway</i><i>Tool calling</i><i>Voice input</i><i>DOL AI Literacy + O*NET</i></div></div>
             <a class="ns-link" href="https://shift.nodsaycoach.com">Try Shift ↗</a>
           </div>
         </article>
@@ -671,9 +707,41 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
             <p>AI coaching for workplace and wellness, one change at a time.</p>
             <ul><li>A separate AI grader agrees with expert ratings on 133 coaching sessions (kappa 0.63 to 0.69)</li><li>A safety check reads every message</li><li>24 simulated people test every change</li></ul>
             <p class="ns-call"><b>Product call</b>Every session ends with one small change, not a plan.</p>
+            <div class="ns-runs"><span>Runs on</span><div><i class="m">Claude Sonnet 5.5</i><i>NodSay engine (Python, Render)</i><i>Technique retrieval</i><i>Safety check</i></div></div>
             <a class="ns-link" href="https://nodsaycoach.com">Try Coach ↗</a>
           </div>
         </article>
+      </div>
+      <div class="engine">
+        <div class="engine-head"><h4>Under the hood: the NodSay engine</h4><span>Python API on Render, behind NodSay Coach</span></div>
+        <div class="engine-grid">
+          <div><i>Claude Sonnet 5.5</i><b>The coach</b><span>Before each reply it pulls the right technique from a library of 23 coaching techniques, using keyword retrieval (TF-IDF).</span></div>
+          <div><i>Claude Haiku 5.5</i><b>A grader I test</b><span>Haiku scores sessions. I check its scores against expert labels on AnnoMI, a public dataset of motivational interviewing sessions.</span></div>
+          <div><i>Claude Haiku 5.5</i><b>Simulated users</b><span>24 made-up personas talk to the real engine, so I can see where the coach falls short before real people do.</span></div>
+          <div><i>Shared</i><b>Safety and limits</b><span>One tested safety check other NodSay apps can call, plus a free guest session, then sign-up, with daily and monthly caps.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block build-ai" id="build">
+    <div class="wrap">
+      <div class="build-head">
+        <h2>How I build <em>with AI.</em></h2>
+        <p class="lede">I make the product calls and write the rules. Lovable's agent and Claude write and change the code in the same GitHub repo. I review every change, and tests and evals check the work.</p>
+      </div>
+      <ol class="build-steps">
+        <li><em>01</em><b>Write the rules first</b><span>Every repo has an AGENTS.md file: the product and architecture rules both agents must follow, updated as decisions change.</span></li>
+        <li><em>02</em><b>Two agents, one repo</b><span>Lovable's agent for screens and quick changes. Claude for architecture, refactors, tests and code review. Both commit to GitHub.</span></li>
+        <li><em>03</em><b>Lock rules in with tests</b><span>Tests guard the rules that matter: rate limits on every AI call, a daily AI budget that fails closed, no fetching links users paste.</span></li>
+        <li><em>04</em><b>Measure the AI itself</b><span>Evals and simulated users before I trust a change. In NodSay, Claude Haiku grades the coach and plays 24 test personas.</span></li>
+      </ol>
+      <div class="build-rules">
+        <p><small>A rule from MatchMyStyle's AGENTS.md</small>Every product card comes only from the Shopify catalog search, and the outfit analyzer never returns products or links, so no product shown can be invented.</p>
+        <p><small>A rule from NodSay Shift's AGENTS.md</small>Level results are recorded through a tool the server checks, so the AI coach can't skip a worker ahead of the levels they've passed.</p>
+      </div>
+      <div class="build-tools">
+        <h3>What I build with</h3>
+        <ul><li class="m">Lovable (agent + Cloud)</li><li class="m">Claude (coding + reviews)</li><li>Claude Projects (testing coaches)</li><li>GitHub</li><li>Supabase</li><li>Render</li><li>Vercel</li><li>Adobe Firefly (images)</li></ul>
       </div>
     </div>
   </section>
@@ -727,12 +795,12 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
           <p class="pitch">Every place you've lived, eaten, loved, or been, as a 3D cube.</p>
           <ol class="flow-steps">
             <li><b>Add photos</b><span>Upload to the faces of your cube</span></li>
-            <li><b>Claude writes it</b><span>Turns the photos into a short story of the memory</span></li>
+            <li><b>Gemini writes it</b><span>Turns the photos into a short story of the memory</span></li>
             <li><b>Rotate &amp; share</b><span>3D in the browser, public link, no login to view</span></li>
           </ol>
           <p class="extra">Started as my 2011 NYU Tisch ITP thesis. I rebuilt and shipped it in 2026.</p>
           <p class="decision"><span>Product call</span>Creators sign in with Google so cubes persist. Viewers never need an account.</p>
-          <div class="tags"><span>Claude API</span><span>React</span><span>Three.js</span><span>Supabase</span></div>
+          <div class="tags"><span>Google Gemini</span><span>React</span><span>Three.js</span><span>Supabase</span></div>
           <a class="btn" href="https://memorycube.lovable.app" target="_blank" rel="noopener">Try MemoryCube ↗</a>
         </div>
       </article>
