@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MemoryCube: a 3D photo memory app by Bunmi Sijuwade</title>
+<meta name="description" content="MemoryCube puts your photos on a 3D cube you can turn. Bunmi Sijuwade began it as her 2011 NYU ITP thesis and rebuilt it with AI in 2026.">
+<meta name="author" content="Bunmi Sijuwade">
+<link rel="canonical" href="https://bunmi-portfolio.vercel.app/memorycube">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bunmi Sijuwade">
+<meta property="og:url" content="https://bunmi-portfolio.vercel.app/memorycube">
+<meta property="og:title" content="MemoryCube: a 3D photo memory app by Bunmi Sijuwade">
+<meta property="og:description" content="MemoryCube puts your photos on a 3D cube you can turn. Bunmi Sijuwade began it as her 2011 NYU ITP thesis and rebuilt it with AI in 2026.">
+<meta property="og:image" content="https://bunmi-portfolio.vercel.app/images/memorycube-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MemoryCube Lagos demo: a photo cube beside a scene of yellow buses">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://bunmi-portfolio.vercel.app/memorycube#page",
+   "url": "https://bunmi-portfolio.vercel.app/memorycube",
+   "name": "MemoryCube: a 3D photo memory app by Bunmi Sijuwade",
+   "description": "MemoryCube puts your photos on a 3D cube you can turn. Bunmi Sijuwade began it as her 2011 NYU ITP thesis and rebuilt it with AI in 2026.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://bunmi-portfolio.vercel.app/#website"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://bunmi-portfolio.vercel.app/#person",
+    "name": "Bunmi Sijuwade",
+    "url": "https://bunmi-portfolio.vercel.app/"
+   },
+   "about": {
+    "@id": "https://bunmi-portfolio.vercel.app/memorycube#project"
+   },
+   "breadcrumb": {
+    "@id": "https://bunmi-portfolio.vercel.app/memorycube#crumbs"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://bunmi-portfolio.vercel.app/memorycube#project",
+   "name": "MemoryCube",
+   "url": "https://memorycube.lovable.app/",
+   "description": "A web app that puts your photos on a 3D cube you can turn.",
+   "creator": {
+    "@id": "https://bunmi-portfolio.vercel.app/#person"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://bunmi-portfolio.vercel.app/memorycube#crumbs",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bunmi Sijuwade",
+     "item": "https://bunmi-portfolio.vercel.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MemoryCube",
+     "item": "https://bunmi-portfolio.vercel.app/memorycube"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/project.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Bunmi Sijuwade</a>
+    <nav class="links" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#nodsay">NodSay</a>
+      <a href="/#build">How I build</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="btn primary hdr-cta" href="https://memorycube.lovable.app/" target="_blank" rel="noopener">Try MemoryCube ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero p-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Bunmi Sijuwade</a> / <span aria-current="page">MemoryCube</span></nav>
+      <h1>MemoryCube: <em>your photos, on a cube you can turn.</em></h1>
+      <p class="lede">I'm Bunmi Sijuwade. MemoryCube began as my 2011 thesis at NYU Tisch ITP. In 2026 I rebuilt it as a working web app, using tools that didn't exist the first time.</p>
+      <div class="cta"><a class="btn primary" href="https://memorycube.lovable.app/studio" target="_blank" rel="noopener">Open the Lagos demo ↗</a><a class="btn" href="https://github.com/BunmiSijuwade/memory-cube-keeper" target="_blank" rel="noopener">See the code ↗</a></div>
+      <figure class="p-shot"><img src="/images/memorycube-studio-700.webp" srcset="/images/memorycube-studio-700.webp 700w, /images/memorycube-studio-1369.webp 1369w" sizes="(max-width:1200px) 92vw, 1140px" width="1369" height="840" alt="MemoryCube Lagos demo: a photo cube, a scene of yellow danfo buses, a timeline of years and a panel for asking family"><figcaption>The Lagos demo, December 2026. Sample photos and people.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block band-light band-blue">
+    <div class="wrap">
+<div class="sec-head"><div><h2>The problem</h2></div><p>We take thousands of photos and rarely go back to them. A camera roll is a flat list, and that isn't how memory works.</p></div>
+<ol class="build-steps">
+<li><em>01</em><b>Sign in and add photos</b><span>Upload the photos you want to keep together.</span></li>
+<li><em>02</em><b>Get a cube</b><span>Your photos are shared out across its six sides.</span></li>
+<li><em>03</em><b>Turn it</b><span>Spin and open it in 3D, right in the browser.</span></li>
+<li><em>04</em><b>Add a story</b><span>Gemini writes a short memory-style story for a side.</span></li>
+</ol>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+<div class="sec-head"><div><h2>What's real today</h2></div><p>It shipped as v0.1 in February 2026. Here is what works, what is a demo, and what is not there yet.</p></div>
+<div class="found">
+<article><h3>Working today</h3><p>Google sign-in, photo upload, saved cubes, the 3D viewer and AI-written stories.</p></article>
+<article><h3>A clickable demo</h3><p>The Lagos studio uses sample photos and a sample family. It shows where I want to take it: relatives fill in the gaps with voice notes, names and stories.</p></article>
+<article><h3>Not yet: stories from your photos</h3><p>Today Gemini writes from the side's label, not from the pictures themselves.</p></article>
+<article><h3>Not yet: sharing</h3><p>Sharing a finished cube and importing from Google Photos aren't connected yet.</p></article>
+</div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+<div class="sec-head"><div><h2>Then and now</h2></div></div>
+<div class="found">
+<article><h3>2011: the thesis</h3><p>MemoryCube was my master's thesis at NYU Tisch's Interactive Telecommunications Program.</p></article>
+<article><h3>2026: the rebuild</h3><p>I built the web version with Lovable for a competition deadline, then kept redesigning it.</p></article>
+</div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+<div class="sec-head"><div><h2>How it's built</h2></div></div>
+<div class="tk">
+<div><h3>AI</h3><ul><li>Google Gemini</li></ul></div>
+<div><h3>3D and app</h3><ul><li>Three.js</li><li>React</li><li>TypeScript</li></ul></div>
+<div><h3>Backend</h3><ul><li>Supabase</li><li>Google sign-in</li><li>Lovable</li></ul></div>
+</div>
+    </div>
+  </section>
+  <section class="block" style="padding-bottom:72px">
+    <div class="wrap">
+<div class="sec-head"><div><h2>More of my work</h2></div></div>
+      <ul class="p-more">
+        <li><a href="/matchmystyle"><b>MatchMyStyle</b><span>AI fashion app: photo in, shoppable look out</span></a></li>
+        <li><a href="/nodsay"><b>NodSay</b><span>Three AI apps for your next step at work</span></a></li>
+        <li><a href="/alexander-wang-ai-search"><b>AI search at Alexander Wang</b><span>42% fewer zero-result searches</span></a></li>
+        <li><a href="/kiehls-skin-reader"><b>Kiehl's Instant Skin Reader</b><span>U.S. delivery lead</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div><h2>Want to talk about it?</h2><p class="lede" style="margin-top:16px">I'm looking for senior product and AI product roles in commerce.</p></div>
+      <div class="clist">
+        <a href="https://www.linkedin.com/in/bunmi-sijuwade/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span>@bunmi-sijuwade ↗</span></a>
+        <a href="/"><span class="label">Portfolio</span><span>All my work</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Bunmi Sijuwade · Brooklyn, NY</span><span>The Lagos demo uses sample photos and people.</span></div></footer>
+</body>
+</html>

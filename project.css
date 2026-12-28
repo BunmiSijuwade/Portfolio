@@ -522,3 +522,7 @@ footer{border-top:1px solid var(--ink);color:var(--muted)}
 .p-more span{color:var(--muted);text-align:right}
 @media (max-width:760px){.found article:nth-child(odd){border-right:0}}
 @media (max-width:640px){.pair{grid-template-columns:1fr}.p-hero{padding-block:16px 40px}}
+.p-demo{max-width:720px}
+.p-demo .p-note{margin-top:12px}
+.band-blue .p-note{color:var(--ink)}
+.case .pitch{color:var(--muted)}
